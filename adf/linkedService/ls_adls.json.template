@@ -1,0 +1,7 @@
+{
+  "type": "AzureBlobFS",
+  "typeProperties": {
+    "url": "https://__DATA_STORAGE_ACCOUNT__.dfs.core.windows.net",
+    "authenticationType": "ManagedIdentity"
+  }
+}

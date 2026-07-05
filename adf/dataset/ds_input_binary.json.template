@@ -1,0 +1,23 @@
+{
+  "linkedServiceName": {
+    "referenceName": "ls_adls_address_cleansing",
+    "type": "LinkedServiceReference"
+  },
+  "parameters": {
+    "InputFileName": {
+      "type": "String"
+    }
+  },
+  "type": "Binary",
+  "typeProperties": {
+    "location": {
+      "type": "AzureBlobFSLocation",
+      "fileName": {
+        "value": "@dataset().InputFileName",
+        "type": "Expression"
+      },
+      "folderPath": "landing/input",
+      "fileSystem": "__CONTAINER_NAME__"
+    }
+  }
+}

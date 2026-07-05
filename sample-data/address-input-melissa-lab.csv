@@ -1,0 +1,13 @@
+RecordID,Organization,AddressLine1,AddressLine2,Locality,AdministrativeArea,PostalCode,Country,SourceType,SourceUrl,Notes
+1,Lab Provided Address 1,267 Pebblestone Rd,,Naperville,IL,60565,US,User Provided,,User-provided lab address
+2,Lab Provided Address 2,439 Yorktown Ct,,Aurora,IL,60504,US,User Provided,,User-provided lab address
+3,Lab Provided Address 3,2411 Dickens Dr,,Aurora,IL,60503,US,User Provided,,User-provided lab address
+4,Lab Provided Address 4,345 N Morgan Street,,Chicago,IL,,US,User Provided,,ZIP code intentionally blank because user did not provide it; useful for rejected-record validation test
+5,Naperville Municipal Center,400 S Eagle Street,,Naperville,IL,60540,US,Public Government Address,https://www.naperville.il.us/government/municipal-center/,Public city government address
+6,City of Aurora,44 E Downer Place,,Aurora,IL,60505,US,Public Government Address,https://www.aurora.il.us/Site-Footer/Footer-Widgets/Contact-Us,Public city government address
+7,Chicago City Hall,121 N LaSalle Street,,Chicago,IL,60602,US,Public Government Address,https://www.chicago.gov/city/en/general/contact.html,Public city government address
+8,Willis Tower,233 S Wacker Dr,,Chicago,IL,60606,US,Public Landmark Address,https://www.willistower.com/,Public landmark/business address
+9,Wrigley Field,1060 W Addison St,,Chicago,IL,60613,US,Public Landmark Address,https://www.mlb.com/cubs/ballpark,Public stadium address
+10,The Art Institute of Chicago,111 S Michigan Avenue,,Chicago,IL,60603,US,Public Museum Address,https://www.artic.edu/contact,Public museum address
+11,Field Museum,1400 S DuSable Lake Shore Drive,,Chicago,IL,60605,US,Public Museum Address,https://www.fieldmuseum.org/,Public museum address
+12,Navy Pier,600 E Grand Avenue,,Chicago,IL,60611,US,Public Landmark Address,https://navypier.org/plan-your-visit/getting-here-and-parking/driving-directions/,Public landmark address

@@ -1,0 +1,27 @@
+config.env
+function_app/local.settings.json
+function_app/bin/
+function_app/obj/
+function_app/publish/
+.rendered/
+results/
+*.zip
+.idea/
+.DS_Store
+
+# Local environment configuration and secrets
+.env
+.env.*
+!.env.example
+!config.env.example
+# JetBrains IDE
+# Generated/rendered files
+# Azure Functions build and deployment artifacts
+function_app.zip
+function_app/.azurefunctions/
+# .NET build artifacts
+**/bin/
+**/obj/
+# macOS
+# Local rough work
+ROUGH_WORK.md

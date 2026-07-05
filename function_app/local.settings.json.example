@@ -1,0 +1,12 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "STORAGE_ACCOUNT_URL": "https://YOUR_DATA_STORAGE_ACCOUNT.blob.core.windows.net",
+    "KEY_VAULT_URL": "https://YOUR_KEY_VAULT.vault.azure.net",
+    "MELISSA_SECRET_NAME": "melissa-license-key",
+    "MELISSA_API_URL": "https://address.melissadata.net/V3/WEB/GlobalAddress/doGlobalAddress",
+    "MELISSA_OPTIONS": "USPreferredCityNames:ON,OutputGeo:ON"
+  }
+}

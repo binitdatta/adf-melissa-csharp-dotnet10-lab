@@ -1,0 +1,130 @@
+{
+  "parameters": {
+    "InputFileName": {
+      "type": "String",
+      "defaultValue": "address-input-melissa-lab.csv"
+    }
+  },
+  "activities": [
+    {
+      "name": "CheckInputFile",
+      "type": "GetMetadata",
+      "dependsOn": [],
+      "policy": {
+        "timeout": "0.00:10:00",
+        "retry": 2,
+        "retryIntervalInSeconds": 30,
+        "secureOutput": false,
+        "secureInput": false
+      },
+      "typeProperties": {
+        "dataset": {
+          "referenceName": "ds_adls_input_binary",
+          "type": "DatasetReference",
+          "parameters": {
+            "InputFileName": {
+              "value": "@pipeline().parameters.InputFileName",
+              "type": "Expression"
+            }
+          }
+        },
+        "fieldList": ["exists"],
+        "storeSettings": {
+          "type": "AzureBlobFSReadSettings",
+          "recursive": false,
+          "enablePartitionDiscovery": false
+        },
+        "formatSettings": {
+          "type": "BinaryReadSettings"
+        }
+      }
+    },
+    {
+      "name": "IfInputExists",
+      "type": "IfCondition",
+      "dependsOn": [
+        {
+          "activity": "CheckInputFile",
+          "dependencyConditions": ["Succeeded"]
+        }
+      ],
+      "typeProperties": {
+        "expression": {
+          "value": "@activity('CheckInputFile').output.exists",
+          "type": "Expression"
+        },
+        "ifTrueActivities": [
+          {
+            "name": "GetFunctionKeyFromKeyVault",
+            "type": "WebActivity",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.00:05:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": true,
+              "secureInput": false
+            },
+            "typeProperties": {
+              "method": "GET",
+              "url": "https://__KEY_VAULT_NAME__.vault.azure.net/secrets/__FUNCTION_KEY_SECRET_NAME__?api-version=7.5",
+              "authentication": {
+                "type": "MSI",
+                "resource": "https://vault.azure.net"
+              }
+            }
+          },
+          {
+            "name": "InvokeAddressCleansingFunction",
+            "type": "WebActivity",
+            "dependsOn": [
+              {
+                "activity": "GetFunctionKeyFromKeyVault",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:10:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 60,
+              "secureOutput": false,
+              "secureInput": true
+            },
+            "typeProperties": {
+              "method": "POST",
+              "url": "https://__FUNCTION_APP_NAME__.azurewebsites.net/api/cleanse-addresses",
+              "headers": {
+                "Content-Type": "application/json",
+                "x-functions-key": {
+                  "value": "@activity('GetFunctionKeyFromKeyVault').output.value",
+                  "type": "Expression"
+                }
+              },
+              "body": {
+                "value": "@concat('{\"container\":\"__CONTAINER_NAME__\",\"inputBlob\":\"landing/input/', pipeline().parameters.InputFileName, '\",\"archiveInput\":true}')",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "ifFalseActivities": [
+          {
+            "name": "FailMissingInput",
+            "type": "Fail",
+            "dependsOn": [],
+            "typeProperties": {
+              "message": {
+                "value": "@concat('Input file was not found: landing/input/', pipeline().parameters.InputFileName)",
+                "type": "Expression"
+              },
+              "errorCode": "INPUT_FILE_NOT_FOUND"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "annotations": [
+    "ADF orchestrates a secure batch-based Melissa address cleansing C# .NET 10 function"
+  ]
+}
