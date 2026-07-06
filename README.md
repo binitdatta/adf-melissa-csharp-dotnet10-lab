@@ -32,6 +32,18 @@ adf-melissa-csharp-dotnet10-lab/
     └── 99-cleanup.sh
 ```
 
+## Solution Architecture
+
+The following diagram illustrates the layered architecture and end-to-end processing flow for the Azure Data Factory and C# .NET 10 Melissa address-cleansing solution.
+
+<p align="center">
+  <img
+    src="./images/train_the_mind.png"
+    alt="ADF Melissa Address Cleansing Architecture"
+    width="100%"
+  />
+</p>
+
 ## What changed from the Python lab
 
 The script names, order, ADF pipeline, sample CSV, storage folders, Key Vault secrets, and runtime behavior remain the same. Only the language-specific pieces changed:
